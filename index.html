@@ -1,78 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
-
-<head> 
+<html lang="fr">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GALLERY RESPONSIVE</title>
-    <style>
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 10px;
-            padding: 20px;
-        }
 
-        .gallery img {
-            width: 100%;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: transform .2s;
-        }
+    <title>Galerie d'images — Galerie responsive moderne</title>
+    <meta name="description" content="Galerie d'images responsive avec recherche, filtres par catégorie, lightbox, navigation clavier et mode sombre. Projet HTML/CSS/JS vanilla.">
+    <meta name="author" content="MJoel-Neel">
+    <meta name="theme-color" content="#2563eb">
 
-        .gallery img:hover {
-            transform: scale(1.05);
-        }
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Galerie d'images — Galerie responsive moderne">
+    <meta property="og:description" content="Galerie d'images responsive avec recherche, filtres par catégorie, lightbox et mode sombre.">
+    <meta property="og:image" content="https://picsum.photos/seed/gallery-og/1200/630">
 
-        #lightbox {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            display: none;
-            justify-content: center;
-            align-items: center;
-        }
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Galerie d'images — Galerie responsive moderne">
+    <meta name="twitter:description" content="Galerie d'images responsive avec recherche, filtres par catégorie, lightbox et mode sombre.">
 
-        #lightbox img {
-            max-width: 80%;
-            border-radius: 10px;
-        }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <h2>Galerie d’images</h2>
-    <div class="gallery">
-        <img src="https://picsum.photos/300?1">
-        <img src="https://picsum.photos/300?2">
-        <img src="https://picsum.photos/300?3">
-        <img src="https://picsum.photos/300?4">
-        <img src="https://picsum.photos/300?5">
+    <header class="site-header">
+        <div class="header-inner">
+            <h1 class="site-title">Galerie d'images</h1>
+            <button id="theme-toggle" class="theme-toggle" type="button"
+                    aria-label="Basculer le mode sombre" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="controls" aria-label="Recherche et filtres">
+            <div class="search-wrapper">
+                <label for="search-input" class="visually-hidden">Rechercher une image</label>
+                <input type="search" id="search-input" class="search-input"
+                       placeholder="Rechercher par titre ou catégorie…"
+                       autocomplete="off" aria-describedby="search-help">
+                <span id="search-help" class="visually-hidden">
+                    Tapez pour filtrer les images par titre, description ou catégorie.
+                </span>
+            </div>
+
+            <div class="filters" role="group" aria-label="Filtrer par catégorie">
+                <button type="button" class="filter-btn is-active" data-category="all" aria-pressed="true">Toutes</button>
+                <button type="button" class="filter-btn" data-category="nature" aria-pressed="false">Nature</button>
+                <button type="button" class="filter-btn" data-category="urbain" aria-pressed="false">Urbain</button>
+                <button type="button" class="filter-btn" data-category="animal" aria-pressed="false">Animal</button>
+                <button type="button" class="filter-btn" data-category="abstrait" aria-pressed="false">Abstrait</button>
+                <button type="button" class="filter-btn" data-category="voyage" aria-pressed="false">Voyage</button>
+            </div>
+
+            <p id="result-count" class="result-count" aria-live="polite"></p>
+        </section>
+
+        <section class="gallery" id="gallery" aria-label="Galerie d'images"></section>
+        <p id="empty-state" class="empty-state" hidden>Aucune image ne correspond à votre recherche.</p>
+    </main>
+
+    <footer class="site-footer">
+        <p>Projet galerie — HTML, CSS et JavaScript vanilla.</p>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true"
+         aria-label="Aperçu de l'image" hidden>
+        <button type="button" id="lightbox-close" class="lightbox-btn lightbox-close"
+                aria-label="Fermer l'aperçu">✕</button>
+        <button type="button" id="lightbox-prev" class="lightbox-btn lightbox-prev"
+                aria-label="Image précédente">‹</button>
+        <figure class="lightbox-figure">
+            <img id="lightbox-img" class="lightbox-img" src="" alt="">
+            <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+        </figure>
+        <button type="button" id="lightbox-next" class="lightbox-btn lightbox-next"
+                aria-label="Image suivante">›</button>
+        <a id="lightbox-download" class="lightbox-btn lightbox-download"
+           href="#" download target="_blank" rel="noopener"
+           aria-label="Télécharger l'image">⬇</a>
     </div>
 
-    <div id="lightbox">
-        <img id="lightbox-img">
-    </div>
-
-    <script>
-        const images = document.querySelectorAll(".gallery img");
-        const lightbox = document.getElementById("lightbox");
-        const lightboxImg = document.getElementById("lightbox-img");
-
-        images.forEach(img => {
-            img.addEventListener("click", () => {
-                lightboxImg.src = img.src;
-                lightbox.style.display = "flex";
-            });
-        });
-
-        lightbox.addEventListener("click", () => {
-            lightbox.style.display = "none";
-        });
-    </script>
+    <script src="js/script.js" defer></script>
 </body>
-
 </html>
